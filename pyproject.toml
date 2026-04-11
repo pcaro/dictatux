@@ -24,6 +24,7 @@ dependencies = [
     "requests",
     "google-cloud-speech",
     "websocket-client",
+    "deepgram-sdk",
 ]
 
 [project.optional-dependencies]

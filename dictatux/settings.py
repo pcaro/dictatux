@@ -93,6 +93,19 @@ class Settings:
         self.openaiLanguage: str = "en-US"
         self.openaiUsePartials: bool = False
 
+        # Deepgram settings
+        self.deepgramApiKey: str = ""
+        self.deepgramModel: str = "nova-3"
+        self.deepgramLanguage: str = "en-US"
+        self.deepgramSampleRate: int = 16000
+        self.deepgramChannels: int = 1
+        self.deepgramVadEnabled: bool = True
+        self.deepgramVadThreshold: float = 50.0
+        self.deepgramUsePartials: bool = False
+        self.deepgramEndpointing: int = 300
+        self.deepgramSmartFormat: bool = True
+        self.deepgramPunctuate: bool = True
+
         # Vosk Local settings
         self.voskModelPath: str = ""
         self.voskVadType: str = "silero"
@@ -205,6 +218,19 @@ class Settings:
         )
         self.openaiLanguage = backend.value("OpenaiLanguage", "en-US", type=str)
         self.openaiUsePartials = backend.value("OpenaiUsePartials", False, type=bool)
+
+        # Deepgram
+        self.deepgramApiKey = backend.value("DeepgramApiKey", "", type=str)
+        self.deepgramModel = backend.value("DeepgramModel", "nova-3", type=str)
+        self.deepgramLanguage = backend.value("DeepgramLanguage", "en-US", type=str)
+        self.deepgramSampleRate = backend.value("DeepgramSampleRate", 16000, type=int)
+        self.deepgramChannels = backend.value("DeepgramChannels", 1, type=int)
+        self.deepgramVadEnabled = backend.value("DeepgramVadEnabled", True, type=bool)
+        self.deepgramVadThreshold = backend.value("DeepgramVadThreshold", 50.0, type=float)
+        self.deepgramUsePartials = backend.value("DeepgramUsePartials", False, type=bool)
+        self.deepgramEndpointing = backend.value("DeepgramEndpointing", 300, type=int)
+        self.deepgramSmartFormat = backend.value("DeepgramSmartFormat", True, type=bool)
+        self.deepgramPunctuate = backend.value("DeepgramPunctuate", True, type=bool)
 
         # Vosk Local
         self.voskModelPath = backend.value("VoskModelPath", "", type=str)
@@ -384,6 +410,37 @@ class Settings:
         else:
             backend.setValue("OpenaiLanguage", self.openaiLanguage)
         backend.setValue("OpenaiUsePartials", int(self.openaiUsePartials))
+
+        # Deepgram
+        self._set_or_remove("DeepgramApiKey", self.deepgramApiKey)
+        if self.deepgramModel == "nova-3":
+            backend.remove("DeepgramModel")
+        else:
+            backend.setValue("DeepgramModel", self.deepgramModel)
+        if self.deepgramLanguage == "en-US":
+            backend.remove("DeepgramLanguage")
+        else:
+            backend.setValue("DeepgramLanguage", self.deepgramLanguage)
+        if self.deepgramSampleRate == 16000:
+            backend.remove("DeepgramSampleRate")
+        else:
+            backend.setValue("DeepgramSampleRate", self.deepgramSampleRate)
+        if self.deepgramChannels == 1:
+            backend.remove("DeepgramChannels")
+        else:
+            backend.setValue("DeepgramChannels", self.deepgramChannels)
+        backend.setValue("DeepgramVadEnabled", int(self.deepgramVadEnabled))
+        if self.deepgramVadThreshold == 50.0:
+            backend.remove("DeepgramVadThreshold")
+        else:
+            backend.setValue("DeepgramVadThreshold", self.deepgramVadThreshold)
+        backend.setValue("DeepgramUsePartials", int(self.deepgramUsePartials))
+        if self.deepgramEndpointing == 300:
+            backend.remove("DeepgramEndpointing")
+        else:
+            backend.setValue("DeepgramEndpointing", self.deepgramEndpointing)
+        backend.setValue("DeepgramSmartFormat", int(self.deepgramSmartFormat))
+        backend.setValue("DeepgramPunctuate", int(self.deepgramPunctuate))
 
         # Vosk Local
         self._set_or_remove("VoskModelPath", self.voskModelPath)
