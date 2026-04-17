@@ -412,7 +412,9 @@ class IPCDBus(IPCManager):
                 f"[KGlobalAccel] Falling back to assumed path: {component_path}"
             )
         else:
-            component_path = component_reply.arguments()[0]
+            component_path_obj = component_reply.arguments()[0]
+            # QDBusObjectPath needs to be converted to string
+            component_path = component_path_obj.path()
             logging.debug(
                 f"[KGlobalAccel] Got component path from KGlobalAccel: {component_path}"
             )
@@ -427,13 +429,24 @@ class IPCDBus(IPCManager):
             )
 
             # Try connecting with explicit match rule
-            connection_success = bus.connect(
-                "org.kde.kglobalaccel",
-                component_path,
-                "org.kde.kglobalaccel.Component",
-                "globalShortcutPressed",
-                self._on_global_shortcut,
-            )
+            try:
+                connection_success = bus.connect(
+                    "org.kde.kglobalaccel",
+                    component_path,
+                    "org.kde.kglobalaccel.Component",
+                    "globalShortcutPressed",
+                    self,
+                    b"_on_global_shortcut",
+                )
+            except (TypeError, ValueError) as e:
+                logging.warning(
+                    f"[KGlobalAccel] Failed to connect D-Bus signal (KGlobalAccel unavailable): {e}"
+                )
+                logging.warning(
+                    "[KGlobalAccel] Global shortcuts will not work on this system"
+                )
+                self._kglobalaccel_available = False
+                return True  # Still return True to allow the app to run
 
             if connection_success:
                 self._signal_connected = True
