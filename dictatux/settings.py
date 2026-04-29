@@ -226,8 +226,12 @@ class Settings:
         self.deepgramSampleRate = backend.value("DeepgramSampleRate", 16000, type=int)
         self.deepgramChannels = backend.value("DeepgramChannels", 1, type=int)
         self.deepgramVadEnabled = backend.value("DeepgramVadEnabled", True, type=bool)
-        self.deepgramVadThreshold = backend.value("DeepgramVadThreshold", 50.0, type=float)
-        self.deepgramUsePartials = backend.value("DeepgramUsePartials", False, type=bool)
+        self.deepgramVadThreshold = backend.value(
+            "DeepgramVadThreshold", 50.0, type=float
+        )
+        self.deepgramUsePartials = backend.value(
+            "DeepgramUsePartials", False, type=bool
+        )
         self.deepgramEndpointing = backend.value("DeepgramEndpointing", 300, type=int)
         self.deepgramSmartFormat = backend.value("DeepgramSmartFormat", True, type=bool)
         self.deepgramPunctuate = backend.value("DeepgramPunctuate", True, type=bool)
